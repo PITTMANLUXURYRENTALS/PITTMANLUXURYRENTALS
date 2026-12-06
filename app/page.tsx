@@ -1,106 +1,188 @@
 
+const phone = "8457059052";
+const email = "Pittmanluxuryrentals@gmail.com";
+
 export default function Home() {
+  const subject = encodeURIComponent("Pittman Luxury Rentals - Reservation Request");
+  const body = encodeURIComponent(
+    "Hello Pittman Luxury Rentals,\n\nI would like to inquire about renting the 2008 Lexus ES 350.\n\nRequested rental dates:\nPickup time:\nReturn time:\nCustomer name:\nPhone number:\n\nThank you!"
+  );
+
   return (
-    <>
-      <header>
-        <nav className="container">
+    <main>
+      <style jsx global>{`
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #f5f6fa; color: #17243b; }
+        a { text-decoration: none; }
+        .container { width: min(1100px, 90%); margin: auto; }
+        .nav {
+          background: #101b32; color: white; padding: 22px 0;
+        }
+        .nav-inner {
+          display: flex; justify-content: space-between;
+          align-items: center; flex-wrap: wrap; gap: 15px;
+        }
+        .logo { font-size: 19px; font-weight: 800; letter-spacing: 1px; }
+        .nav a { color: white; margin-left: 18px; font-size: 14px; }
+        .hero {
+          background: linear-gradient(135deg,#101b32,#243c61);
+          color: white; padding: 100px 0; text-align: center;
+        }
+        .eyebrow { color: #d6b76a; letter-spacing: 3px; font-weight: 700; }
+        h1 { font-size: clamp(38px,7vw,65px); margin: 20px 0; }
+        .hero p { font-size: 18px; line-height: 1.8; }
+        .btn {
+          display: inline-block; background: #d6b76a; color: #101b32;
+          padding: 15px 25px; border-radius: 6px; font-weight: 800;
+          margin: 12px 8px 0 0;
+        }
+        .section { padding: 65px 0; }
+        .center { text-align: center; }
+        .car {
+          max-width: 650px; margin: 30px auto; background: white;
+          border-radius: 14px; overflow: hidden;
+          box-shadow: 0 8px 30px #101b3215;
+        }
+        .car-banner {
+          background: #101b32; color: white; padding: 55px 20px;
+          text-align: center;
+        }
+        .car-banner .car-icon { font-size: 65px; }
+        .car-info { padding: 25px; }
+        .car-info h3 { font-size: 25px; }
+        .muted { color: #657187; line-height: 1.8; }
+        .features {
+          display: grid; grid-template-columns: repeat(3,1fr);
+          gap: 18px; margin-top: 30px;
+        }
+        .feature {
+          background: white; padding: 25px; border-radius: 10px;
+          text-align: center;
+        }
+        .contact {
+          background: #101b32; color: white; padding: 55px 20px;
+          text-align: center;
+        }
+        footer {
+          background: #0a1222; color: #cbd3e0;
+          text-align: center; padding: 30px 15px; line-height: 1.8;
+        }
+        @media(max-width:650px) {
+          .nav-inner { justify-content: center; text-align: center; }
+          .nav a { margin: 0 8px; }
+          .features { grid-template-columns: 1fr; }
+          .hero { padding: 75px 0; }
+        }
+      `}</style>
+
+      <header className="nav">
+        <div className="container nav-inner">
           <div className="logo">PITTMAN LUXURY RENTALS</div>
-          <div>
+          <nav>
             <a href="#fleet">Our Vehicle</a>
-            <a href="#about">About Us</a>
+            <a href="#about">About</a>
             <a href="#contact">Contact</a>
-          </div>
-        </nav>
+          </nav>
+        </div>
       </header>
 
-      <main>
-        <section className="hero">
-          <div className="container">
-            <p>YOUR JOURNEY. YOUR COMFORT. OUR PRIORITY.</p>
-            <h1>Drive in Comfort.<br />Travel in Style.</h1>
-            <p>
-              Convenient vehicle rentals serving Poughkeepsie
-              and Dutchess County, New York.
-            </p>
-            <a className="btn" href="#fleet">Explore Our Vehicle</a>
-          </div>
-        </section>
-
-        <section className="section container" id="fleet">
-          <h2>Our Launch Fleet</h2>
-          <p>Start your journey with PITTMAN LUXURY RENTALS.</p>
-
-          <div className="car-card">
-            <div
-              style={{
-                background: "#101b32",
-                color: "white",
-                borderRadius: "12px",
-                padding: "55px 15px",
-                textAlign: "center"
-              }}
-            >
-              <div style={{ fontSize: "48px" }}>🚘</div>
-              <p style={{ marginTop: "12px" }}>NOW INTRODUCING</p>
-              <h2 style={{ color: "white", marginTop: "8px" }}>
-                2008 Lexus ES 350
-              </h2>
-              <p style={{ color: "#d8e0ee" }}>Navy Blue</p>
-            </div>
-
-            <h2 style={{ marginTop: "22px" }}>2008 Lexus ES 350</h2>
-            <p className="details">
-              Comfortable luxury sedan for your everyday
-              travel and special occasions.
-            </p>
-            <p className="price">Contact us for rental rates</p>
-            <a className="btn" href="#contact">Request Availability</a>
-          </div>
-        </section>
-
-        <section className="section container" id="about">
-          <h2>Why Choose Pittman?</h2>
-          <p className="details">
-            We are committed to providing a convenient,
-            professional rental experience with customer
-            service you can count on.
+      <section className="hero">
+        <div className="container">
+          <p className="eyebrow">LUXURY • COMFORT • CONVENIENCE</p>
+          <h1>Drive in Comfort.<br />Travel in Style.</h1>
+          <p>
+            Your next journey starts here.
+            Experience convenient vehicle rentals
+            throughout Poughkeepsie and Dutchess County.
           </p>
-        </section>
+          <a className="btn" href="#fleet">EXPLORE OUR VEHICLE</a>
+          <a className="btn" href="#contact">RESERVE NOW</a>
+        </div>
+      </section>
 
-        <section className="section container" id="contact">
-          <div className="form-card">
-            <h2>Ready to Reserve?</h2>
-            <p className="details">
-              Contact us to ask about vehicle availability,
-              rental rates, and reservation requirements.
-              All requests are subject to confirmation.
+      <section className="section container center" id="fleet">
+        <p className="eyebrow">OUR FLEET</p>
+        <h2>Find Your Next Ride</h2>
+        <p className="muted">
+          Starting with comfort, style, and a smooth ride.
+        </p>
+
+        <div className="car">
+          <div className="car-banner">
+            <div className="car-icon">🚘</div>
+            <p className="eyebrow">NOW AVAILABLE FOR INQUIRIES</p>
+            <h2>2008 Lexus ES 350</h2>
+            <p>Navy Blue</p>
+          </div>
+          <div className="car-info">
+            <h3>2008 Lexus ES 350</h3>
+            <p className="muted">
+              Enjoy a comfortable luxury sedan for everyday
+              travel, personal trips, and special occasions.
             </p>
-
-            <a className="btn" href="tel:8457059052">
-              Call (845) 705-9052
-            </a>
-
-            <br />
-
-            <a
-              className="btn"
-              href="mailto:Pittmanluxuryrentals@gmail.com?subject=Rental%20Inquiry"
-            >
-              Email Us
+            <p><strong>Rental Rates:</strong> Contact us for pricing.</p>
+            <a className="btn" href="#contact">
+              REQUEST AVAILABILITY
             </a>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      <section className="section container center" id="about">
+        <p className="eyebrow">WHY CHOOSE US</p>
+        <h2>Your Journey Matters</h2>
+        <p className="muted">
+          At Pittman Luxury Rentals, our goal is to make
+          renting a vehicle simple, convenient, and professional.
+          We are proud to serve Poughkeepsie and Dutchess County.
+        </p>
+
+        <div className="features">
+          <div className="feature">
+            <h3>🚘 Comfort</h3>
+            <p className="muted">Enjoy a comfortable ride.</p>
+          </div>
+          <div className="feature">
+            <h3>🤝 Service</h3>
+            <p className="muted">Friendly, professional customer service.</p>
+          </div>
+          <div className="feature">
+            <h3>📍 Local</h3>
+            <p className="muted">Serving Dutchess County, NY.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <div className="container">
+          <p className="eyebrow">LET'S GET YOU ON THE ROAD</p>
+          <h2>Ready to Reserve?</h2>
+          <p>
+            Contact us today to ask about availability,
+            rental rates, and reservation requirements.
+          </p>
+          <a className="btn" href={`tel:${phone}`}>
+            CALL (845) 705-9052
+          </a>
+          <a className="btn" href={`mailto:${email}?subject=${subject}&body=${body}`}>
+            REQUEST A RENTAL
+          </a>
+          <p style={{ marginTop: 25 }}>
+            Monday – Sunday | 9 AM – 5 PM
+          </p>
+        </div>
+      </section>
 
       <footer>
         <strong>PITTMAN LUXURY RENTALS</strong>
         <p>Poughkeepsie, NY 12601</p>
         <p>(845) 705-9052</p>
-        <p>Pittmanluxuryrentals@gmail.com</p>
-        <p>Monday–Sunday | 9 AM–5 PM</p>
+        <p>{email}</p>
         <p>Serving Dutchess County, New York</p>
+        <p>Monday – Sunday | 9 AM – 5 PM</p>
         <p>© {new Date().getFullYear()} Pittman Luxury Rentals</p>
       </footer>
-    </>
+    </main>
   );
 }
