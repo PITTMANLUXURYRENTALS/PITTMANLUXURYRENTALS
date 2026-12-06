@@ -1,0 +1,169 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7f8fa;
+  color: #172033;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+header {
+  background: #101b32;
+  color: white;
+  padding: 22px 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+nav a {
+  font-size: 14px;
+  margin-left: 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #101b32, #243b60);
+  color: white;
+  padding: 85px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 62px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #d8e0ee;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.section {
+  padding: 65px 0;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+
+.car-card, .form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 8px 30px rgba(16, 27, 50, .08);
+  margin-top: 25px;
+}
+
+.car-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  object-fit: cover;
+}
+
+.price {
+  color: #b18a43;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.details {
+  line-height: 2;
+  color: #536078;
+}
+
+.btn {
+  display: inline-block;
+  background: #b18a43;
+  color: white;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8deea;
+  border-radius: 8px;
+  background: white;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+footer {
+  background: #101b32;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+}
