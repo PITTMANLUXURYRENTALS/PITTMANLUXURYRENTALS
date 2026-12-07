@@ -1,12 +1,16 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase/client";
 
+const DAILY_RATE = 60;
+const INCLUDED_MILES_PER_DAY = 150;
+const SECURITY_DEPOSIT = 100;
+
 export default function RentalForm() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [estimate, setEstimate] = useState<number | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -15,32 +19,38 @@ export default function RentalForm() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    const pickupDate = String(data.get("pickup_date") || "");
+    const returnDate = String(data.get("return_date") || "");
+    const pickup = new Date(`${pickupDate}T00:00:00Z`);
+    const returning = new Date(`${returnDate}T00:00:00Z`);
+    const rentalDays = Math.round((returning.getTime() - pickup.getTime()) / 86400000);
 
-    const pickupDate = String(data.get("pickup_date"));
-    const returnDate = String(data.get("return_date"));
-
-    if (returnDate <= pickupDate) {
-      setMessage("Return date must be after pickup date.");
+    if (!pickupDate || !returnDate || !Number.isFinite(rentalDays) || rentalDays < 1) {
+      setMessage("Please choose a return date that is at least one day after pickup.");
       setLoading(false);
       return;
     }
 
-    const { error } = await supabase
-      .from("rental_inquiries")
-      .insert({
-        customer_name: String(data.get("customer_name")),
-        email: String(data.get("email")),
-        phone: String(data.get("phone")),
-        pickup_date: pickupDate,
-        return_date: returnDate,
-        message: String(data.get("message") || ""),
-        status: "pending"
-      });
+    const estimatedRental = rentalDays * DAILY_RATE;
+    setEstimate(estimatedRental);
+
+    const { error } = await supabase.from("reservations").insert({
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      pickup_date: pickupDate,
+      return_date: returnDate,
+      rental_days: rentalDays,
+      estimated_rental: estimatedRental,
+      notes: String(data.get("notes") || "").trim() || null,
+      status: "Pending",
+    });
 
     if (error) {
-      setMessage("We couldn't submit your request. Please contact us by phone.");
+      console.error("Reservation submission failed:", error.message);
+      setMessage("We couldn't submit your request right now. Please call (845) 705-9052 for assistance.");
     } else {
-      setMessage("Your rental request was submitted! We will contact you to confirm availability.");
+      setMessage("Your reservation request was received! It is pending owner approval. We will contact you to confirm availability. No rental is confirmed yet.");
       form.reset();
     }
 
@@ -49,29 +59,37 @@ export default function RentalForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label>Full Name</label>
-      <input name="customer_name" required placeholder="Your full name" />
+      <label htmlFor="rental-name">Full Name</label>
+      <input id="rental-name" name="name" autoComplete="name" required placeholder="Your full name" />
 
-      <label>Email Address</label>
-      <input name="email" type="email" required placeholder="Your email" />
+      <label htmlFor="rental-email">Email Address</label>
+      <input id="rental-email" name="email" type="email" autoComplete="email" required placeholder="Your email" />
 
-      <label>Phone Number</label>
-      <input name="phone" type="tel" required placeholder="Your phone number" />
+      <label htmlFor="rental-phone">Phone Number</label>
+      <input id="rental-phone" name="phone" type="tel" autoComplete="tel" required placeholder="Your phone number" />
 
-      <label>Pickup Date</label>
-      <input name="pickup_date" type="date" required />
+      <label htmlFor="rental-pickup">Pickup Date</label>
+      <input id="rental-pickup" name="pickup_date" type="date" required />
 
-      <label>Return Date</label>
-      <input name="return_date" type="date" required />
+      <label htmlFor="rental-return">Return Date</label>
+      <input id="rental-return" name="return_date" type="date" required />
 
-      <label>Additional Information</label>
-      <textarea name="message" rows={4} placeholder="Questions or special requests" />
+      <label htmlFor="rental-notes">Additional Information</label>
+      <textarea id="rental-notes" name="notes" rows={4} placeholder="Questions or special requests" />
+
+      <div aria-live="polite">
+        <p><strong>Rental rate:</strong> $60 per day</p>
+        <p><strong>Refundable security deposit:</strong> $100</p>
+        <p><strong>Mileage:</strong> {INCLUDED_MILES_PER_DAY} miles per rental day included; $0.25 per additional mile.</p>
+        {estimate !== null && <p><strong>Estimated rental charge:</strong> ${estimate.toFixed(2)} (security deposit not included)</p>}
+      </div>
 
       <button className="btn" type="submit" disabled={loading}>
         {loading ? "Submitting..." : "Submit Rental Request"}
       </button>
 
       {message && <p role="status">{message}</p>}
+      <p>Minimum renter age: 21. All requests are subject to owner approval and availability.</p>
     </form>
   );
 }
