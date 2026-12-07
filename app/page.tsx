@@ -1,4 +1,4 @@
-
+"use client";
 const phone = "8457059052";
 const email = "Pittmanluxuryrentals@gmail.com";
 
