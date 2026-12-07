@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../../lib/supabase/client";
 
-const OWNER_EMAILS = ["Pittmanluxuryrentals@gmail.com", "ArielMfeliz92@yahoo.com"].map((email) => email.toLowerCase());
+const OWNER_EMAILS = ["Pittmanluxuryrentals@gmail.com", "ArielMfeliz92@gmail.com"].map((email) => email.toLowerCase());
 type Reservation = { id: string; created_at: string; name: string; email: string; phone: string; pickup_date: string; return_date: string; rental_days: number; estimated_rental: number; notes: string | null; status: "Pending" | "Approved" | "Declined" };
 
 export default function AdminPage() {
