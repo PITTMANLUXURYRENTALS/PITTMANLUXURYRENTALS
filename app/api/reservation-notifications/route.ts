@@ -2,10 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const OWNER_EMAILS = [
-  "Pittmanluxuryrentals@gmail.com",
-  "ArielMfeliz92@gmail.com",
-];
+const OWNER_EMAILS = ["Pittmanluxuryrentals@gmail.com"];
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
