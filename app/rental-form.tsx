@@ -34,7 +34,7 @@ export default function RentalForm() {
     const estimatedRental = rentalDays * DAILY_RATE;
     setEstimate(estimatedRental);
 
-    const { error } = await supabase.from("reservations").insert({
+    const reservation = {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
@@ -44,14 +44,34 @@ export default function RentalForm() {
       estimated_rental: estimatedRental,
       notes: String(data.get("notes") || "").trim() || null,
       status: "Pending",
-    });
+    };
+
+    const { error } = await supabase.from("reservations").insert(reservation);
 
     if (error) {
       console.error("Reservation submission failed:", error.message);
       setMessage("We couldn't submit your request right now. Please call (845) 705-9052 for assistance.");
     } else {
-      setMessage("Your reservation request was received! It is pending owner approval. We will contact you to confirm availability. No rental is confirmed yet.");
       form.reset();
+      setMessage("Your reservation request was received and is pending owner approval. No rental is confirmed yet.");
+
+      try {
+        const emailResponse = await fetch("/api/reservation-notifications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reservation),
+        });
+        if (!emailResponse.ok) {
+          const emailResult = await emailResponse.json().catch(() => ({}));
+          console.error("Reservation saved, but email notifications were not sent:", emailResult.error || emailResponse.statusText);
+          setMessage("Your reservation request was saved successfully and is pending owner approval. Email notifications are not active yet; our team will contact you.");
+        } else {
+          setMessage("Your reservation request was received! A confirmation email has been sent, and your request is pending owner approval. No rental is confirmed yet.");
+        }
+      } catch (emailError) {
+        console.error("Reservation saved, but email notifications could not be reached:", emailError);
+        setMessage("Your reservation request was saved successfully and is pending owner approval. Email notifications are not active yet; our team will contact you.");
+      }
     }
 
     setLoading(false);
